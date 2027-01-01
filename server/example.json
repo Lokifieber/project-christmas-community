@@ -1,0 +1,28 @@
+{
+  "gift": {
+    "enabled": true,
+    "release": null,
+    "recipient": "Für einen lieben Menschen",
+    "heading": "Ein Brief im Winter",
+    "letter": [
+      "Draußen fällt der Schnee. Drinnen warten eine Tasse Tee und ein Licht im Fenster.",
+      "Ich wünsche dir ein Fest mit Zeit zum Durchatmen und vielen kleinen Momenten der Freude."
+    ],
+    "signature": "Herzliche Weihnachtsgrüße",
+    "title": "Ein kleiner Weihnachtszauber",
+    "description": "Möge das neue Jahr dir viele gute Geschichten schenken.",
+    "image": false,
+    "music": false,
+    "download": false
+  },
+  "family": {
+    "enabled": true,
+    "recipient": "Für euch alle",
+    "heading": "Frohe Weihnachten",
+    "greeting": "Macht es euch gemütlich. Ich wünsche euch ruhige Tage und einen wunderbaren Start ins neue Jahr.",
+    "signature": "Mit warmen Weihnachtsgrüßen",
+    "postmark": { "message": "Winterpost", "year": "Festtagsgrüße" },
+    "music": false,
+    "image": false
+  }
+}

@@ -1,0 +1,16 @@
+/node_modules/
+/dist/
+.wrangler/
+.qa/
+/private-media/
+/.env
+/.env.*
+!/.env.example
+/.dev.vars
+/.dev.vars.*
+*.pdf
+*.mp3
+*.mp4
+*.pem
+*.key
+*.bundle

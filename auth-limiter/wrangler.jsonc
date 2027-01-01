@@ -1,0 +1,8 @@
+{
+  "name":"christmas-community-login-limiter",
+  "main":"worker.js",
+  "compatibility_date":"2026-12-16",
+  "workers_dev":false,
+  "durable_objects":{"bindings":[{"name":"LIMITER","class_name":"LoginLimiter"}]},
+  "migrations":[{"tag":"v1","new_sqlite_classes":["LoginLimiter"]}]
+}

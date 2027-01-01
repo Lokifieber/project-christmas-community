@@ -1,0 +1,16 @@
+{
+  "name": "project-christmas-community",
+  "pages_build_output_dir": "./dist",
+  "compatibility_date": "2026-12-16",
+  "durable_objects": {
+    "bindings": [{"name": "AUTH_LIMITER", "class_name": "LoginLimiter", "script_name": "christmas-community-login-limiter"}]
+  },
+  "env": {
+    "production": {
+      "vars": {"COMMUNITY_PRIVATE": "enabled"},
+      "durable_objects": {
+        "bindings": [{"name": "AUTH_LIMITER", "class_name": "LoginLimiter", "script_name": "christmas-community-login-limiter"}]
+      }
+    }
+  }
+}

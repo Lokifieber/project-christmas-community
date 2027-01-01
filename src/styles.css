@@ -1,0 +1,53 @@
+@import "tailwindcss" source("./");
+@import "@fontsource/cormorant-garamond/latin-500.css";
+@import "@fontsource/great-vibes/latin-400.css";
+@import "@fontsource/caveat/latin-500.css";
+@import "./objects.css";
+
+@theme { --color-gold:#c5a46d; }
+:root {background:#120e0c;color:#f3e8d4;font:16px Georgia,serif;--wine:#741f2b;--display:'Cormorant Garamond',Georgia,serif;--script:'Great Vibes',cursive}
+body {overflow-x:hidden}
+button,a,input[type=range],summary{cursor:pointer}
+:focus-visible{outline:2px solid #ffdb91;outline-offset:5px}
+.world {isolation:isolate}
+.snow i{position:absolute;background:#fff9df;width:3px;height:3px;border-radius:100%;opacity:.48;animation:snow linear infinite}
+.snow i:nth-child(3n){filter:blur(2px);width:6px;height:6px}
+@keyframes snow{from{transform:translate(-3vw,-5vh)}to{transform:translate(4vw,105vh)}}
+main{position:relative;grid-template-columns:minmax(0,1fr);min-height:100svh;display:grid;place-items:center;padding:80px 16px;text-align:center;outline:none}
+main>*{justify-self:center;min-width:0;max-width:100%}
+.audio{position:fixed;right:4%;top:20px;z-index:5;display:flex;align-items:center;padding:0 14px 0 0;border-radius:40px;background:#081712cf;border:1px solid #c5a46d78;color:#f5d399}
+.audio button,label button{display:grid;place-items:center;width:44px;height:44px}
+.audio svg,.cta svg,.link svg{width:18px}
+.audio input{accent-color:#e4c793;width:74px;height:32px}
+h1,h2,.lead{font-family:var(--display);font-weight:500;line-height:1.04;text-wrap:balance}
+em,.letter h2,.letter strong{font:normal clamp(38px,5vw,62px)/1.1 var(--script);color:#e2bf81}
+form{width:min(350px,100%);margin:32px auto 0;animation:arrive calc(.85 * var(--unit)) both}
+label{display:flex;align-items:center;gap:12px;padding-left:17px;border-radius:7px;background:#081c17bf;color:#e6c690;border:1px solid #c5a46d99;height:54px}
+label input{flex:1;min-width:0;color:white;outline:none}
+label:focus-within{border-color:#ffdb91}
+input::placeholder{color:#d8d1c5}
+.cta,.link{display:flex;align-items:center;justify-content:center;gap:14px;margin:26px auto 0;font:500 15px/1.35 system-ui}
+.cta{width:fit-content;padding:15px 26px;background:linear-gradient(#922e38,var(--wine));border:1px solid #ceac75;border-radius:7px;box-shadow:0 6px 20px #15060440;color:#fff4dc;transition:filter .25s}
+.cta:hover{filter:brightness(1.16)}
+form .cta{width:100%;margin-top:14px}
+small,.stage>p,.ticket b{display:block;font:12px/1.45 system-ui;letter-spacing:.08em;margin-top:18px;color:#dac394}
+.link{color:#ecd3a8;font-size:14px;min-height:44px;margin-top:12px}
+.link:hover{text-decoration:underline}
+h2{font-size:clamp(32px,4vw,58px);margin:32px auto;line-height:1.15}
+.lines{display:grid;align-items:center;min-height:350px}
+:where(.paper){background-color:#f3e8d4;background-image:url(/grain.svg),linear-gradient(115deg,#fff9e6aa,transparent 48%,#cda77055);color:#181513}
+.letter,.ticket{box-shadow:0 24px 60px #0008,inset 0 0 36px #96612930;outline:1px solid #af884e;outline-offset:-12px;border-radius:3px;padding:clamp(28px,4vw,56px);animation:arrive calc(.8 * var(--unit)) both}
+.letter{width:min(600px,100%);text-align:left;line-height:1.55;font-size:clamp(16px,1.4vw,19px)}
+.letter h2,.letter strong{color:var(--wine);font-size:37px;margin:0}
+.letter p{margin:16px 0}
+.letter strong{font-size:30px}
+.ticket{width:min(590px,calc(100vw - 32px));text-align:center;mask:radial-gradient(circle at left,transparent 12px,#000 13px) intersect,radial-gradient(circle at right,transparent 12px,#000 13px)}
+.ticket b,.ticket small{color:var(--wine)}
+.ticket b{letter-spacing:.3em;margin:0;font-weight:bold}
+.ticket h2{color:#102b23;font-size:clamp(29px,4vw,49px);overflow-wrap:anywhere;margin:22px 0}
+.ticket strong{display:block;margin-top:22px}
+.ticket small{padding-top:18px;border-top:1px dashed #ae8751}
+.tools{position:fixed;top:8px;left:8px;z-index:9;background:#102b23;padding:8px;font:13px system-ui}
+.tools button{display:block;padding:5px}
+.tools iframe{position:fixed;top:4%;right:2%;width:min(390px,85vw);height:min(844px,92vh);border:1px solid gold}
+@keyframes arrive{from{opacity:0;transform:translateY(22px)}}

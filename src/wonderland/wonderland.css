@@ -1,0 +1,174 @@
+/* Screen-space treatment stays separate from the illustrated world. */
+.wl-world {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  background: #10152a;
+  pointer-events: none;
+  z-index: -2;
+}
+.wl-treatment {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: -1;
+  background:
+    linear-gradient(0deg,#090f25b0,transparent 28%),
+    radial-gradient(ellipse at 42% 52%,transparent 42%,#0a0f28b5 122%);
+}
+.wl-treatment::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: url(/grain.svg);
+  mix-blend-mode: soft-light;
+  opacity: .31;
+}
+.world:has(.wl-world) { background: #11152a; }
+.world:has(.wl-world) .wl-world { z-index: -2; }
+.world:has(.wl-world) main[data-scene=ACCESS] {
+  padding: clamp(75px,13vh,150px) clamp(30px,5.3vw,100px) 90px;
+}
+.world:has(.wl-world) main .access {
+  width: min(43vw,580px);
+  text-shadow: 0 2px 17px #091027;
+}
+.world:has(.wl-world) .access h1 {
+  font-size: clamp(48px,4.85vw,88px);
+  font-weight: 400;
+  line-height: 1.03;
+  color: #fff0cd;
+  text-wrap: balance;
+}
+.world:has(.wl-world) .access h1::after {
+  content: '';
+  display: block;
+  width: 80px;
+  height: 7px;
+  margin: 22px auto 13px;
+  background: linear-gradient(90deg,transparent,#d9bc89 46%,transparent 50%,#d9bc89 54%,transparent) center/100% 1px no-repeat,
+    radial-gradient(circle,#ffe1a0 13%,transparent 38%);
+}
+.world:has(.wl-world) .access p { color: #eee2d5; font-size: clamp(20px,1.8vw,28px); }
+.world:has(.wl-world) .access form { margin-top: 21px; width: min(290px,86%); }
+.world:has(.wl-world) .access label {
+  background: linear-gradient(120deg,#0c142aea,#182139cc);
+  border-color: #d3b98e89;
+  border-radius: 2px;
+  box-shadow: 0 12px 40px #0e132770,inset 0 1px 0 #f7ddb014;
+}
+.world:has(.wl-world) .access .cta { color: #ffe4ab; letter-spacing: .03em; }
+.world:has(.wl-world) .access .cta:hover { color: #fff5dd; }
+.world:has(.wl-world) .skip { bottom: 23px; }
+.wl-pine-sway { animation: wl-bough 7.3s ease-in-out infinite alternate; }
+.wl-pine-sway:nth-of-type(even) { animation-delay: -3.2s; }
+@keyframes wl-bough { from{transform:skewX(-.56deg)} to{transform:skewX(.83deg)} }
+.wl-smoke-ribbon { animation: wl-chimney 10s linear infinite; }
+.wl-smoke-1 { animation-delay:-3.33s; }
+.wl-smoke-2 { animation-delay:-6.66s; }
+@keyframes wl-chimney {
+  from{transform:translate(0,0) scale(.43);opacity:0}
+  18%{opacity:.64}
+  58%{transform:translate(17px,-56px) scale(1.05);opacity:.43}
+  to{transform:translate(69px,-139px) scale(1.56,1.26);opacity:0}
+}
+.wl-window-light,.wl-window-halo,.wl-bulb { animation: wl-warmth 5.2s ease-in-out infinite alternate; }
+.wl-window-halo { animation-duration: 4.65s; animation-delay: -1.6s; }
+.wl-bulb-0 { animation-delay: -4.7s; animation-duration: 6s; }
+.wl-bulb-1 { animation-delay: -1.3s; animation-duration: 4.7s; }
+.wl-bulb-2 { animation-delay: -2.8s; animation-duration: 5.4s; }
+.wl-bulb-3 { animation-delay: -3.55s; animation-duration: 6.7s; }
+@keyframes wl-warmth { 0%,35%,76%{opacity:.69} 22%,55%,100%{opacity:1} }
+.wl-window-halo { animation-name: wl-glow-breath; }
+@keyframes wl-glow-breath { 0%,29%,73%{opacity:.34} 20%,49%,100%{opacity:.56} }
+.wl-snow-layer { fill:#edf0fb; }
+.wl-snow-0 { opacity:.44; --fall-drift:90px; }
+.wl-snow-1 { opacity:.66; --fall-drift:159px; }
+.wl-snow-2 { opacity:.72; --fall-drift:226px; }
+.wl-snow circle { animation: wl-flurry 26s linear infinite; }
+@keyframes wl-flurry {
+  0% { transform: translate(-45px,-970px); opacity:0 }
+  8%,91% { opacity:1 }
+  42% { transform: translate(calc(var(--fall-drift)*.16),-410px) }
+  66% { transform: translate(calc(var(--fall-drift)*.53),-112px) }
+  100% { transform: translate(var(--fall-drift),740px); opacity:0 }
+}
+.wl-flame-a { animation: wl-fire-a 1.46s ease-in-out infinite alternate; }
+.wl-flame-b { animation: wl-fire-b .94s ease-in-out infinite alternate; }
+@keyframes wl-fire-a {
+  0%{transform:scale(.97,.81) skewX(-5deg)}
+  30%{transform:scale(1.03,1) skewX(4deg)}
+  61%{transform:scale(.86,.95) skewX(1deg)}
+  100%{transform:scale(1.04,1.10) skewX(-3deg)}
+}
+@keyframes wl-fire-b {
+  0%{transform:scale(.92,.9) skewX(5deg);opacity:.92}
+  75%{transform:scale(1,1.14) skewX(-4deg);opacity:.72}
+  100%{transform:scale(.91,1.09) skewX(-2deg);opacity:.94}
+}
+.wl-fire-light { animation: wl-glow-breath 2.4s ease-in-out infinite alternate; }
+.wl-ember { animation: wl-ember-drift 4.1s linear infinite; }
+@keyframes wl-ember-drift {
+  from{transform:translate(0,0); opacity:0}
+  20%{opacity:.84}
+  to{transform:translate(24px,-115px);opacity:0}
+}
+.wl-letter-trigger {
+  position: fixed;
+  left: var(--desk-x);
+  top: var(--desk-y);
+  translate: -50% -50%;
+  width: clamp(48px,5.7vw,72px);
+  height: clamp(48px,5.7vw,72px);
+  border-radius: 50%;
+  pointer-events: auto;
+  touch-action: manipulation;
+  background: transparent;
+  cursor: pointer;
+}
+.wl-letter-trigger::after {
+  content: '';
+  position: absolute;
+  inset: 15%;
+  border-radius: 50%;
+  border: 1px solid #ffdc97b0;
+  animation: wl-wax-cue 2.5s ease-out infinite;
+}
+@keyframes wl-wax-cue {
+  0%,18% { opacity:0; transform:scale(.65) }
+  34% { opacity:.76 }
+  95%,100% { opacity:0; transform:scale(1.23) }
+}
+.wl-mail-hint {
+  position: fixed;
+  inset: auto 16px 9%;
+  display: grid;
+  justify-items: center;
+  color: #f9e1b5;
+  text-shadow: 0 2px 10px #201420, 0 2px 18px #241722;
+  font: 500 clamp(26px,3vw,38px)/1.1 var(--display);
+  pointer-events: none;
+}
+.world:has(.wl-world) .stage .envelope { transition: none; }
+.world:has(.wl-world) .stage.open .envelope { left:50%; top:49%; }
+.world:has(.wl-world) .stage.open { background:#23172130; }
+.world[data-wl-focus="letter"] .wl-world { filter: brightness(.67); }
+@media(max-aspect-ratio:11/10) {
+  .world:has(.wl-world) main[data-scene=ACCESS] { padding: clamp(32px,6.8vh,68px) 14px 80px; }
+  .world:has(.wl-world) main .access { width:100%; justify-self:center; }
+  .world:has(.wl-world) .access h1 { font-size:clamp(38px,10.5vw,73px); }
+  .world:has(.wl-world) .access h1::after { margin:13px auto 8px; }
+  .world:has(.wl-world) .access form { margin-top:14px; }
+}
+@media(max-height:500px) and (min-aspect-ratio:11/10) {
+  .world:has(.wl-world) main[data-scene=ACCESS] { padding-top:29px; }
+  .world:has(.wl-world) .access h1 { font-size:clamp(32px,5.8vw,58px); }
+  .world:has(.wl-world) .access h1::after { margin:10px auto 5px; }
+  .world:has(.wl-world) .access form { margin-top:12px; }
+}
+
+@media(max-aspect-ratio: 89/100) {
+  .wl-public-exterior { transform:translate(122px, 16px) scale(.96); }
+}

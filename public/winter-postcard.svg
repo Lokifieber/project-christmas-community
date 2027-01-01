@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 440" role="img" aria-labelledby="title">
+  <title id="title">Snowy fir trees beside a warmly lit cabin</title>
+  <defs>
+    <linearGradient id="sky" x2="0" y2="1" gradientUnits="objectBoundingBox">
+      <stop stop-color="#19223d"/><stop offset="1" stop-color="#5a566d"/>
+    </linearGradient>
+    <linearGradient id="snow" x2="0" y2="1" gradientUnits="objectBoundingBox">
+      <stop stop-color="#f6e5d0"/><stop offset="1" stop-color="#adb5c2"/>
+    </linearGradient>
+    <path id="fir" d="M0-116 32-66 16-69 45-23 23-26 57 16H-57l34-42-22 3 29-46-16 3z"/>
+  </defs>
+  <path fill="url(#sky)" d="M0 0h640v440H0z"/>
+  <circle cx="482" cy="107" r="44" fill="#eed9a4"/>
+  <path d="M0 253 97 185 157 226 261 153 353 223 452 184 640 253v187H0z" fill="#657181"/>
+  <path d="M0 296q167-67 333 9 170-60 307-18v153H0z" fill="url(#snow)"/>
+  <path d="M0 374q143-58 306-23 154 44 334-20v109H0z" fill="#e8d9cb"/>
+  <g fill="#283e43">
+    <use href="#fir" transform="translate(97 315) scale(1.31)"/>
+    <use href="#fir" transform="translate(174 309) scale(.8)"/>
+    <use href="#fir" transform="translate(549 325) scale(1.55)"/>
+    <use href="#fir" transform="translate(463 311) scale(.63)"/>
+  </g>
+  <path d="M269 276l68-56 67 56v64H269z" fill="#72363a"/>
+  <path d="M250 282l87-72 86 72-13 12-73-61-74 61z" fill="#f3e7d6"/>
+  <path d="M352 301h24v39h-24z" fill="#492c3a"/>
+  <path d="M294 294h31v26h-31z" fill="#ffd081" stroke="#573239" stroke-width="4"/>
+  <path d="M309 294v26m-15-13h31" stroke="#573239" stroke-width="2"/>
+  <path d="M366 341q31 26 58 99" stroke="#f8eee0" stroke-width="20" fill="none" stroke-linecap="round"/>
+  <g fill="#f5e4bd" opacity=".8">
+    <circle cx="69" cy="79" r="3"/><circle cx="207" cy="117" r="2"/><circle cx="316" cy="92" r="2"/>
+    <circle cx="381" cy="138" r="2"/><circle cx="576" cy="135" r="3"/><circle cx="246" cy="58" r="3"/>
+    <circle cx="124" cy="153" r="2"/><circle cx="53" cy="180" r="3"/><circle cx="575" cy="72" r="2"/>
+  </g>
+  <rect x="14" y="14" width="612" height="412" rx="8" fill="none" stroke="#e1b979" stroke-width="2" opacity=".75"/>
+</svg>

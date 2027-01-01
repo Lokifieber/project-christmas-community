@@ -1,0 +1,72 @@
+/* Paper folds and separate wax halves */
+.stage{perspective:1200px;animation:arrive var(--unit) both}
+.stage>p{margin-top:54px;font-size:14px;transition:opacity .3s}
+.open>p{opacity:0}
+.envelope,.box{position:relative;margin:auto;box-shadow:0 30px 50px #0009;border-radius:6px}
+.envelope{width:min(74vw,52vh,510px);aspect-ratio:1.58;perspective:1250px;background-color:#b5966b}
+.envelope>div,.fold,.wax span,.box>div,.bow>*{position:absolute;inset:0}
+.insert{inset:4%!important;display:grid;place-items:center;perspective:800px}
+.insert em,.flap em{color:#741f2b;font-size:min(7vw,5vh,50px)}
+.fold{transform-origin:top;transform:rotateX(0deg);box-shadow:inset 0 -7px 12px #82572522}
+.pocket{clip-path:polygon(0 0,50% 54%,100% 0,100% 100%,0 100%);background-color:#c7a676}
+.bottom{clip-path:polygon(0 100%,50% 41%,100% 100%)}
+.flap{transform-origin:top;clip-path:polygon(0 0,100% 0,51% 58%,49% 58%);padding-top:6%;background-color:#fff1d7;box-shadow:inset 0 0 26px #99613044}
+.flap em{backface-visibility:hidden;display:block}
+.wax{position:absolute;width:20%;aspect-ratio:1;top:54%;left:50%;transform:translate(-50%,-50%);filter:drop-shadow(2px 6px 4px #32080070)}
+.wax span{border-radius:49% 51% 46% 54%;background:radial-gradient(ellipse,#ad302e 15%,#81111c 56%,#d05a43 59%,#66101a 62%,#ba342d 68%,#5f1016);display:grid;place-items:center;color:#e98761;clip-path:polygon(0 0,54% 0,40% 42%,58% 55%,43% 100%,0 100%)}
+.wax span+span{clip-path:polygon(53% 0,100% 0,100% 100%,42% 100%,57% 55%,39% 42%)}
+.wax svg{width:54%;height:auto;filter:drop-shadow(1px 2px 1px #440307)}
+.open .wax span{animation:breakWax calc(.94 * var(--unit)) forwards;}
+@keyframes breakWax{30%{transform:translateY(-8%) rotate(-9deg)}to{transform:translate(78%,115%) rotate(35deg);opacity:0}}
+.open .flap{animation:liftFlap calc(1.3 * var(--unit)) calc(.8 * var(--unit)) forwards}
+@keyframes liftFlap{55%{z-index:1}to{transform:rotateX(179deg);z-index:0}}
+.open .insert{animation:extract calc(1.85 * var(--unit)) calc(2.05 * var(--unit)) forwards}
+@keyframes extract{0%,48%{z-index:0}50%{transform:translateY(-107%);z-index:2}100%{transform:translateY(-8%);z-index:2}}
+.open .fold{animation:unfold calc(1.3 * var(--unit)) calc(3.8 * var(--unit)) forwards}
+@keyframes unfold{to{transform:rotateX(-180deg) scaleY(.7)}}
+.open .envelope{animation:lower var(--unit) calc(.4 * var(--unit)) forwards}
+@keyframes lower{to{transform:translateY(37%)}}
+/* Box with independent wrapping panels, sash, bow and lid */
+.box{width:min(56vw,46vh,390px);aspect-ratio:1.38;background:#41151a;perspective:1000px;--silk:linear-gradient(90deg,#865321,#f8d684 10%,#b98133 28%,#ffe4a0 62%,#c49846 86%,#ffdf95 96%,#835520)}
+.front,.lid,.wrap{background:#741f2b url(/grain.svg);box-shadow:inset 0 8px 18px #3a071850}
+.box .front{top:16%}
+.box .lid{inset:0 -3% 77%;background-color:#902c39;box-shadow:0 10px 12px #27010c88,inset 0 3px 2px #e58b71}
+.lid:before{content:'';position:absolute;inset:-85% 0 99%;background:#a53a42 url(/grain.svg);clip-path:polygon(7% 0,93% 0,100% 100%,0 100%)}
+.box .wrap{top:24%;background-image:url(/grain.svg),radial-gradient(#d19c63 1px,transparent 2px),linear-gradient(35deg,#510f21,#942f3b);background-size:auto,24px 24px,auto}
+.box .left{right:50%;transform-origin:left;--angle:-146deg}
+.box .right{left:50%;transform-origin:right;--angle:146deg}
+.box .band{inset:-17% 42% 0;background:var(--silk);box-shadow:3px 0 8px #2b0d1066}
+.bow{position:absolute;top:-30%;left:17%;width:66%;height:44%;filter:drop-shadow(0 9px 5px #3a091198)}
+.bow span{right:48%;border-radius:36% 75% 12% 48%;transform:rotate(15deg);background:var(--silk);box-shadow:inset 0 -12px 15px #8e5918}
+.bow span:after{content:'';position:absolute;inset:45% 7% 8%;border-radius:60% 100% 14% 70%;background:linear-gradient(160deg,#472607,#ab7529 60%,#fde18a)}
+.bow span+span{left:48%;right:0;transform:scaleX(-1) rotate(15deg)}
+.bow i{inset:39% 39% 10%;background:var(--silk);border-radius:22%;box-shadow:0 4px 10px #5c330c}
+.open .bow span{animation:untie var(--unit) forwards;transform-origin:right bottom}
+.open .bow span+span{transform-origin:left bottom;--side:-1}
+@keyframes untie{70%{transform:scale(var(--side,1),.23) rotate(-23deg)}to{transform:scale(calc(var(--side,1)*1.5),.09);opacity:0}}
+.open .bow i,.open .band{animation:slide var(--unit) calc(.7 * var(--unit)) forwards}
+@keyframes slide{to{transform:translate(-58%,78%) rotate(42deg);opacity:0}}
+.open .wrap{animation:unwrap var(--unit) calc(1.55 * var(--unit)) forwards}
+@keyframes unwrap{to{transform:rotateY(var(--angle));opacity:0}}
+.open .lid{animation:lid calc(1.35 * var(--unit)) calc(2.45 * var(--unit)) forwards}
+@keyframes lid{to{transform:translate(-18%,-295%) rotate(-12deg);opacity:0}}
+.box .light{inset:-85% -25% 35%;background:radial-gradient(ellipse,#fff5c3,#ffb84688 36%,transparent 70%);opacity:0}
+.open .light{animation:glow var(--unit) calc(2.7 * var(--unit)) forwards}
+@keyframes glow{to{opacity:1}}
+.box .rising{display:grid;grid-template-columns:100%;grid-template-rows:100%;place-items:center;opacity:0;transform:scale(.3)}
+.open .rising{animation:rise calc(1.65 * var(--unit)) calc(3.35 * var(--unit)) forwards}
+@keyframes rise{25%{opacity:1}to{opacity:1;transform:translateY(-92%) scale(.6)}}
+.open .box{animation:lower var(--unit) calc(2.75 * var(--unit)) forwards}
+
+.rising .ticket{width:148%;padding:8%;animation:none}
+.rising .ticket h2{font-size:min(6vw,4vh,36px);margin:3% auto}
+.rising .ticket :is(p,strong,small,b){font-size:min(2.8vw,1.9vh,15px);margin:2% auto;padding:0}
+main:has(.stage){overflow:clip}
+@media (max-width:480px){.wax{min-width:48px}}
+.envelope .bottom{background-color:#eedbbc}
+.envelope .pocket{background-image:url(/grain.svg),linear-gradient(90deg,#ffefd1,transparent 55%,#fff5d8aa)}
+.envelope .flap{background-image:url(/grain.svg),linear-gradient(#fff7df,#ead4ae 57%,transparent)}
+.envelope .insert{box-shadow:0 6px 12px #32170155}
+.envelope .fold{backface-visibility:visible}
+.front{background-image:url(/grain.svg),linear-gradient(115deg,#992f3d,#51121c)}
+@media(max-height:500px){.box{width:min(52vw,38vh)}.stage>p{margin-top:24px}}

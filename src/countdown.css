@@ -1,0 +1,79 @@
+.countdown-stage {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  overflow-y: auto;
+  padding: clamp(1rem, 5vw, 3rem);
+}
+
+.christmas-countdown {
+  width: min(100%, 38rem);
+  margin: auto;
+  padding: clamp(1.25rem, 4vw, 2.5rem);
+  text-align: center;
+  color: #f3e8d4;
+  background: linear-gradient(155deg, #102b23f5, #181513f7);
+  border: 1px solid #c5a46d99;
+  outline: 1px solid #c5a46d40;
+  outline-offset: -6px;
+  box-shadow: 0 1rem 4rem #18151399;
+}
+
+.christmas-countdown h1 {
+  margin: .25rem auto .5rem;
+  font: 500 clamp(2rem, 6vw, 3.25rem)/1.05 'Cormorant Garamond', Georgia, serif;
+  color: #c5a46d;
+  text-wrap: balance;
+}
+
+.christmas-countdown p { margin: .55rem auto; max-width: 39ch; text-wrap: pretty; }
+.countdown-ornament { margin: auto; color: #c5a46d; width: 1.5rem; }
+.countdown-date { color: #e4c898; }
+.countdown-signature { font: 400 clamp(1.35rem, 5vw, 1.8rem) 'Caveat', cursive; }
+
+.countdown-units {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin: 1.15rem auto;
+  padding: .6rem 0;
+  background: linear-gradient(90deg, transparent, #741f2b75, transparent);
+  border-block: 1px solid #c5a46d52;
+}
+
+.countdown-units div { display: flex; flex-direction: column-reverse; gap: .15rem; }
+.countdown-units dt { font-size: clamp(.67rem, 2.8vw, .9rem); }
+.countdown-units dd {
+  margin: 0;
+  color: #f4d8a3;
+  font-size: clamp(1.25rem, 6vw, 2.4rem);
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+}
+
+.countdown-released .cta { margin: 1rem auto .25rem; }
+
+.world[data-motion='full'] .countdown-units dd span {
+  display: inline-block;
+  animation: countdown-number .26s ease-out;
+}
+
+.world[data-motion='full'] .countdown-released { animation: countdown-light 950ms ease-out both; }
+@keyframes countdown-number { from { opacity: .63; } }
+@keyframes countdown-light {
+  from { opacity: 0; filter: drop-shadow(0 0 1rem #c5a46d); }
+  to { opacity: 1; filter: drop-shadow(0 0 0 transparent); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .world[data-motion='full'] .countdown-units dd span,
+  .world[data-motion='full'] .countdown-released { animation: none; }
+}
+
+.world[data-motion='full'] .countdown-waiting[data-leaving='true'] {
+  opacity: 0;
+  transition: opacity .25s ease-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .world[data-motion='full'] .countdown-waiting[data-leaving='true'] { transition: none; }
+}
